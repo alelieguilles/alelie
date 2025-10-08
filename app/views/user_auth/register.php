@@ -3,70 +3,73 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Register | System Console</title>
+<title>Register</title>
 
-<!-- Font Awesome + Fonts -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Source+Code+Pro&display=swap" rel="stylesheet">
+<!-- Fonts + Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
   :root {
-    --color-bg: #000;
-    --color-panel: #0d0d0d;
-    --color-border: #00ff99;
-    --color-text-primary: #fff;
-    --color-accent-neon: #00ff99;
-    --color-input-bg: #222;
-    --font-title: 'Orbitron', sans-serif;
-    --font-mono: 'Source Code Pro', monospace;
+    --bg-gradient: linear-gradient(135deg, #f9e0f7, #e8d9ff);
+    --panel-bg: #ffffff;
+    --accent: #d4a5f9;
+    --accent-hover: #f2b3e1;
+    --text-color: #4a4a4a;
+    --input-bg: #f7f5fc;
+    --font-main: 'Poppins', sans-serif;
   }
 
   body {
-    background-color: var(--color-bg);
-    background-image: radial-gradient(circle at center, #001a0a 0%, #000 80%);
-    font-family: var(--font-mono);
+    background: var(--bg-gradient);
+    font-family: var(--font-main);
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
-    color: var(--color-text-primary);
     margin: 0;
   }
 
   .form-container {
-    background-color: var(--color-panel);
-    border: 1px solid var(--color-border);
-    box-shadow: 0 0 20px var(--color-accent-neon);
-    border-radius: 10px;
-    padding: 2.5rem 3rem;
+    background-color: var(--panel-bg);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    padding: 2.5rem 2rem;
+    width: 380px;
     text-align: center;
-    width: 400px;
-    position: relative;
   }
 
   h1 {
-    font-family: var(--font-title);
-    color: var(--color-accent-neon);
     font-size: 1.8rem;
-    letter-spacing: 2px;
+    color: var(--accent);
     margin-bottom: 2rem;
-    text-shadow: 0 0 8px var(--color-accent-neon);
-    text-transform: uppercase;
+    letter-spacing: 0.5px;
   }
 
   form {
     display: flex;
     flex-direction: column;
-    gap: 1.4rem;
+    align-items: center;
+    width: 100%;
+  }
+
+  .form-group {
+    width: 100%;
+    margin-bottom: 1.2rem;
+    text-align: left;
   }
 
   label {
     display: block;
-    text-align: left;
-    margin-bottom: 0.3rem;
-    color: var(--color-accent-neon);
     font-size: 0.9rem;
-    text-transform: uppercase;
+    color: var(--text-color);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+
+  .input-wrapper {
+    position: relative;
+    width: 100%;
   }
 
   input[type="text"],
@@ -74,27 +77,21 @@
   input[type="password"],
   select {
     width: 100%;
-    padding: 0.8rem 2.8rem 0.8rem 1rem;
-    background-color: var(--color-input-bg);
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    color: var(--color-text-primary);
-    font-family: var(--font-mono);
-    font-size: 1rem;
-    margin-bottom: 0.5rem;
+    padding: 0.8rem 2.5rem 0.8rem 0.9rem;
+    background-color: var(--input-bg);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
     box-sizing: border-box;
-    transition: 0.3s ease;
   }
 
   input:focus,
   select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 6px rgba(212, 165, 249, 0.4);
     outline: none;
-    border-color: var(--color-accent-neon);
-    box-shadow: 0 0 6px var(--color-accent-neon);
-  }
-
-  .input-wrapper {
-    position: relative;
   }
 
   .toggle-password {
@@ -103,57 +100,43 @@
     top: 50%;
     transform: translateY(-50%);
     cursor: pointer;
-    color: var(--color-accent-neon);
-    font-size: 1rem;
-    z-index: 10;
+    color: var(--accent);
     background: transparent;
     border: none;
-  }
-
-  .toggle-password:hover {
-    opacity: 0.8;
-    transform: translateY(-50%) scale(1.1);
+    font-size: 1rem;
   }
 
   button[type="submit"] {
     width: 100%;
-    padding: 0.8rem;
-    font-family: var(--font-title);
-    font-size: 1.1rem;
-    color: var(--color-accent-neon);
-    background-color: transparent;
-    border: 2px solid var(--color-accent-neon);
+    padding: 0.9rem;
+    font-size: 1rem;
+    color: #fff;
+    background: var(--accent);
+    border: none;
     border-radius: 8px;
     cursor: pointer;
     transition: 0.3s ease;
-    text-shadow: 0 0 10px var(--color-accent-neon);
-    text-transform: uppercase;
+    margin-top: 0.8rem;
   }
 
   button[type="submit"]:hover {
-    background-color: var(--color-accent-neon);
-    color: #000;
-    box-shadow: 0 0 15px var(--color-accent-neon);
+    background: var(--accent-hover);
   }
 
   .back-link {
-    display: block;
+    display: inline-block;
     margin-top: 1.5rem;
-    color: var(--color-text-primary);
+    color: var(--accent);
     text-decoration: none;
-    font-size: 0.95rem;
-    transition: color 0.3s ease, text-shadow 0.3s ease;
+    font-size: 0.9rem;
   }
 
-  /* Neon hover like Login Page */
   .back-link:hover {
-    color: var(--color-accent-neon);
-    text-shadow: 0 0 10px var(--color-accent-neon),
-                 0 0 20px var(--color-accent-neon);
+    text-decoration: underline;
   }
 
   .error {
-    color: #ff3366;
+    color: #e57373;
     font-size: 0.9rem;
     margin-bottom: 1rem;
   }
@@ -161,14 +144,15 @@
   @media (max-width: 420px) {
     .form-container {
       width: 90%;
-      padding: 2rem;
+      padding: 2rem 1.5rem;
     }
   }
 </style>
 </head>
+
 <body>
   <div class="form-container">
-    <h1>// REGISTER</h1>
+    <h1>Register</h1>
 
     <?php if(isset($error)): ?>
       <div class="error"><?=$error;?></div>
@@ -193,8 +177,8 @@
         <label for="password">Password</label>
         <div class="input-wrapper">
           <input type="password" id="password" name="password" required autocomplete="new-password">
-          <button type="button" id="togglePassword" class="toggle-password" aria-label="Show password" aria-pressed="false">
-            <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+          <button type="button" id="togglePassword" class="toggle-password" aria-label="Show password">
+            <i class="fa-solid fa-eye-slash"></i>
           </button>
         </div>
       </div>
@@ -210,24 +194,20 @@
       <button type="submit">Register</button>
     </form>
 
-    <a href="<?=site_url('login');?>" class="back-link">// Login</a>
+    <a href="<?=site_url('login');?>" class="back-link">Already have an account? Login</a>
   </div>
 
-  <script>
-    (function(){
-      const toggleBtn = document.getElementById('togglePassword');
-      const pwd = document.getElementById('password');
-      const icon = toggleBtn.querySelector('i');
+<script>
+  const toggleBtn = document.getElementById('togglePassword');
+  const pwd = document.getElementById('password');
+  const icon = toggleBtn.querySelector('i');
 
-      toggleBtn.addEventListener('click', function(){
-        const isHidden = pwd.type === 'password';
-        pwd.type = isHidden ? 'text' : 'password';
-        icon.classList.toggle('fa-eye');
-        icon.classList.toggle('fa-eye-slash');
-        this.setAttribute('aria-pressed', String(isHidden));
-        this.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
-      });
-    })();
-  </script>
+  toggleBtn.addEventListener('click', () => {
+    const isHidden = pwd.type === 'password';
+    pwd.type = isHidden ? 'text' : 'password';
+    icon.classList.toggle('fa-eye');
+    icon.classList.toggle('fa-eye-slash');
+  });
+</script>
 </body>
 </html>

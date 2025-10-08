@@ -114,34 +114,25 @@ Class Io {
   	 * @return string
   	 */
 	public function post($index = NULL)
-	{
-		if($index === NULL && !empty($_POST)) {
-			$post = array();
-			foreach($_POST as $key => $value) {
-				$post[$key] = $value;
-			}
-			return $post;
-		}
-		return $_POST[$index];
-	}
+{
+    if ($index === NULL) {
+        return !empty($_POST) ? $_POST : [];
+    }
 
-	/**
-  	 * GET Variable
-  	 *
-  	 * @param  string
-  	 * @return string
-  	 */
-	public function get($index = NULL)
-	{
-		if($index === NULL && !empty($_GET)) {
-			$get = array();
-			foreach($_GET as $key => $value) {
-				$get[$key] = $value;
-			}
-			return $get;
-		}
-		return $_GET[$index];
-	}
+    // Avoid undefined key warning
+    return isset($_POST[$index]) ? $_POST[$index] : null;
+}
+
+public function get($index = NULL)
+{
+    if ($index === NULL) {
+        return !empty($_GET) ? $_GET : [];
+    }
+
+    // Avoid undefined key warning
+    return isset($_GET[$index]) ? $_GET[$index] : null;
+}
+
 
 	/**
 	 * POST and GET

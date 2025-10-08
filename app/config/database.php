@@ -59,11 +59,11 @@ defined('PREVENT_DIRECT_ACCESS') OR exit('No direct script access allowed');
 
 $database['main'] = array(
     'driver'	=> 'mysql',
-    'hostname'	=> 'sql12.freesqldatabase.com',
+    'hostname'	=> 'freesqldatabase.com',
     'port'		=> '3306',
-    'username'	=> 'sql12801595',
-    'password'	=> 'rPeZbFfZM1',
-    'database'	=> 'sql12801595',
+    'username'	=> 'sql12801850',
+    'password'	=> 'TzpkUIVxEP',
+    'database'	=> 'sql12801850',
     'charset'	=> 'utf8mb4',
     'dbprefix'	=> '',
     // Optional for SQLite

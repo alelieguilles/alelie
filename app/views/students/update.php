@@ -3,66 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>// UPDATE USER | System Console</title>
+  <title>Update User | System Console</title>
 
   <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Source+Code+Pro&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --color-bg: #000;
-      --color-panel: #0d0d0d;
-      --color-border: #00ff99;
-      --color-text-primary: #fff;
-      --color-accent-neon: #00ff99;
-      --color-input-bg: #1a1a1a;
-      --font-title: 'Orbitron', sans-serif;
-      --font-mono: 'Source Code Pro', monospace;
+      --bg-color: #f5f0fa;
+      --card-bg: #ffffff;
+      --accent: #b497e8;
+      --accent-dark: #9b7edc;
+      --text-color: #4a3f60;
+      --border-color: #e2d9f3;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
     }
 
     body {
-      background-color: var(--color-bg);
-      background-image: radial-gradient(circle at center, #001a0a 0%, #000 80%);
-      font-family: var(--font-mono);
+      background: linear-gradient(135deg, #f6f1ff 0%, #f3e9ff 100%);
+      color: var(--text-color);
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
       margin: 0;
-      color: var(--color-text-primary);
-      padding: 1rem;
     }
 
     .form-container {
-      background-color: var(--color-panel);
-      border: 1px solid var(--color-border);
-      box-shadow: 0 0 25px var(--color-accent-neon);
-      border-radius: 12px;
+      background-color: var(--card-bg);
       padding: 2.5rem 3rem;
       width: 400px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(150, 120, 200, 0.15);
+      border: 1px solid var(--border-color);
       text-align: center;
-      animation: fadeIn 0.8s ease-in-out;
+      transition: 0.3s ease;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .form-container:hover {
+      box-shadow: 0 12px 30px rgba(150, 120, 200, 0.2);
     }
 
     h1 {
-      font-family: var(--font-title);
-      color: var(--color-accent-neon);
-      font-size: 1.8rem;
-      letter-spacing: 2px;
-      margin-bottom: 2rem;
-      text-shadow: 0 0 10px var(--color-accent-neon);
+      font-size: 1.6rem;
+      color: var(--accent-dark);
+      font-weight: 600;
+      margin-bottom: 1.8rem;
     }
 
     form {
       display: flex;
       flex-direction: column;
-      gap: 1.3rem;
+      gap: 1rem;
     }
 
     .form-group {
@@ -70,93 +66,67 @@
     }
 
     label {
-      display: block;
-      color: var(--color-accent-neon);
-      font-size: 0.9rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-color);
       margin-bottom: 0.4rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+      display: block;
     }
 
     input[type="text"],
-    input[type="email"] {
+    input[type="email"],
+    input[type="password"] {
       width: 100%;
-      padding: 0.9rem 1rem;
-      background-color: var(--color-input-bg);
-      border: 1px solid var(--color-border);
-      border-radius: 6px;
-      color: var(--color-text-primary);
-      font-family: var(--font-mono);
-      font-size: 1rem;
-      box-sizing: border-box;
-      transition: 0.3s ease;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: #faf8ff;
+      font-size: 0.95rem;
+      color: var(--text-color);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     input:focus {
       outline: none;
-      border-color: var(--color-accent-neon);
-      box-shadow: 0 0 8px var(--color-accent-neon);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(180, 151, 232, 0.2);
     }
 
     button[type="submit"] {
       width: 100%;
       padding: 0.9rem;
-      font-family: var(--font-title);
-      font-size: 1.1rem;
-      color: var(--color-accent-neon);
-      background-color: transparent;
-      border: 2px solid var(--color-accent-neon);
-      border-radius: 8px;
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
       cursor: pointer;
-      transition: 0.3s ease;
-      text-shadow: 0 0 10px var(--color-accent-neon);
-      margin-top: 0.5rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+      transition: background-color 0.3s ease, transform 0.2s ease;
     }
 
     button[type="submit"]:hover {
-      background-color: var(--color-accent-neon);
-      color: #000;
-      box-shadow: 0 0 18px var(--color-accent-neon);
+      background-color: var(--accent-dark);
+      transform: translateY(-2px);
     }
 
     .back-link {
       display: inline-block;
-      margin-top: 1.8rem;
-      color: var(--color-text-primary);
+      margin-top: 1.5rem;
       text-decoration: none;
-      font-size: 0.95rem;
-      transition: color 0.3s ease, text-shadow 0.3s ease;
+      color: var(--accent-dark);
+      font-weight: 500;
+      transition: color 0.2s ease;
     }
 
     .back-link:hover {
-      color: var(--color-accent-neon);
-      text-shadow: 0 0 10px var(--color-accent-neon), 0 0 20px var(--color-accent-neon);
+      color: var(--accent);
     }
 
-    /* RESPONSIVE DESIGN */
-    @media (max-width: 480px) {
+    @media (max-width: 420px) {
       .form-container {
-        width: 100%;
-        padding: 1.8rem;
-        box-shadow: 0 0 15px var(--color-accent-neon);
-      }
-
-      h1 {
-        font-size: 1.4rem;
-        letter-spacing: 1px;
-      }
-
-      button[type="submit"] {
-        font-size: 1rem;
-      }
-    }
-
-    @media (max-height: 600px) {
-      body {
-        align-items: flex-start;
-        padding-top: 3rem;
+        width: 90%;
+        padding: 2rem;
       }
     }
   </style>
@@ -164,28 +134,33 @@
 
 <body>
   <div class="form-container">
-    <h1>// UPDATE USER_REC</h1>
+    <h1>Update User</h1>
 
-    <form action="<?=site_url('users/update/'.$user['id']);?>" method="post">
+    <form action="<?= site_url('user/update/'.$user['id']); ?>" method="post">
       <div class="form-group">
-        <label for="last_name">LAST NAME</label>
-        <input type="text" id="last_name" name="last_name" value="<?=html_escape($user['last_name']);?>" required>
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" value="<?= html_escape($user['username']); ?>" required>
       </div>
 
       <div class="form-group">
-        <label for="first_name">FIRST NAME</label>
-        <input type="text" id="first_name" name="first_name" value="<?=html_escape($user['first_name']);?>" required>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="<?= html_escape($user['email']); ?>" required>
       </div>
 
       <div class="form-group">
-        <label for="email">EMAIL</label>
-        <input type="email" id="email" name="email" value="<?=html_escape($user['email']);?>" required>
+        <label for="password">Password (leave blank to keep current)</label>
+        <input type="password" id="password" name="password" placeholder="Enter new password (optional)">
       </div>
 
-      <button type="submit">UPDATE RECORD</button>
+      <div class="form-group">
+        <label for="role">Role</label>
+        <input type="text" id="role" name="role" value="<?= html_escape($user['role']); ?>" required>
+      </div>
+
+      <button type="submit">Update Record</button>
     </form>
 
-    <a href="<?=site_url('users/show');?>" class="back-link">// Back to Dashboard</a>
+    <a href="<?= site_url('user/show'); ?>" class="back-link">← Back to Dashboard</a>
   </div>
 </body>
 </html>
