@@ -37,7 +37,7 @@ class UserController extends Controller {
         $data['page'] = $this->pagination->paginate();
         $data['current_role'] = $this->session->userdata('role') ?? 'user';
 
-        $this->call->view('students/show', $data);
+        $this->call->view('user/show', $data);
     }
 
     /** Create new user */
@@ -67,7 +67,7 @@ class UserController extends Controller {
                 show_error('❌ Failed to create user.');
             }
         } else {
-            $this->call->view('students/create');
+            $this->call->view('user/create');
         }
     }
 
@@ -98,7 +98,7 @@ class UserController extends Controller {
                 show_error('❌ Update failed.');
             }
         } else {
-            $this->call->view('students/update', $data);
+            $this->call->view('user/update', $data);
         }
     }
 
